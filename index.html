@@ -331,7 +331,7 @@ section[id]{scroll-margin-top:80px}
 .open-now{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;margin-top:.6rem;padding:.25rem .65rem;border-radius:999px;background:rgba(22,132,90,.18);color:#7fe0b2}
 .open-now i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .open-now.closed{background:rgba(179,38,30,.18);color:#f19a93}
-.info .btn{margin-top:auto}
+.info .btn{width:100%}
 .map{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:440px;background:var(--ink-3)}
 .map-art{position:absolute;inset:0;width:100%;height:100%}
 .map-body{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;background:linear-gradient(180deg,transparent,rgba(5,20,13,.92) 40%)}
@@ -350,8 +350,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;background:var(--ink
 .social a:hover{border-color:var(--brass);color:var(--brass-light);transform:translateY(-3px)}
 .social svg{width:18px;height:18px}
 
-/* ---------- Mobile call bar ---------- */
-.callbar{display:none}
+.info-actions{margin-top:auto;display:flex;flex-direction:column;gap:.7rem}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px){
@@ -376,14 +375,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;background:var(--ink
   .hero-hint{left:var(--gutter);right:auto;bottom:86px}
   .scroll-cue{display:none}
   .map{min-height:340px}
-  .callbar{
-    display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;gap:8px;
-    transform:translateY(140%);transition:transform .5s var(--ease);
-  }
-  .callbar.show{transform:none}
-  .callbar .btn{flex:1;padding:.9rem 1rem;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
-  .callbar .btn-ghost{background:rgba(17,22,20,.92)}
-  footer{padding-bottom:110px}
+  footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width: 420px){
   .hero .eyebrow{letter-spacing:.18em;font-size:.7rem}
@@ -657,10 +649,16 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;background:var(--ink
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
           <div><h4>Phone</h4><a href="tel:+15614667999">(561) 466-7999</a></div>
         </div>
+        <div class="info-actions">
         <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Europa+Billiards,+140+N+Congress+Ave+%232,+Boynton+Beach,+FL+33426" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           Get Directions
         </a>
+        <a class="btn btn-ghost" href="tel:+15614667999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (561) 466-7999
+        </a>
+        </div>
       </div>
       <div class="map reveal" data-delay="2">
         <svg class="map-art" viewBox="0 60 600 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -721,12 +719,6 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;background:var(--ink
   </div>
 </footer>
 
-<!-- Mobile sticky call bar -->
-<div class="callbar" id="callbar">
-  <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Europa+Billiards,+140+N+Congress+Ave+%232,+Boynton+Beach,+FL+33426" target="_blank" rel="noopener">Directions</a>
-  <a class="btn btn-primary" href="tel:+15614667999">Call Now</a>
-</div>
-
 <script>
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -734,11 +726,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;background:var(--ink
   /* ---------- Nav ---------- */
   const nav = document.getElementById('nav');
   const toggle = document.getElementById('menuToggle');
-  const callbar = document.getElementById('callbar');
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('scrolled', y > 40);
-    callbar.classList.toggle('show', y > window.innerHeight * 0.7);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
