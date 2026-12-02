@@ -15,7 +15,7 @@ When the owner asks for a change to the website:
 4. Tell the owner the change is live at the link above (Pages updates within a minute or two).
 
 ## Business details in use
-- Europa Billiards, pool hall, women-owned and Latino-owned
+- Europa Billiards, pool hall. Describe ownership only as "family-owned" (owner asked that women-owned/Latino-owned not be used)
 - 140 N Congress Ave #2, Boynton Beach, FL 33426 (Forum Shoppes), plus code GWG6+39
 - (561) 466-7999
 - Hours: Mon, Tue, Sun 12 PM-12 AM; Wed-Sat 12 PM-2 AM (the "Open now" badge in the script uses these)
